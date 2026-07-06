@@ -1,0 +1,102 @@
+{
+  "agar (if)": {
+    "prefix": ["agar", "if"],
+    "body": ["अगर ${1:शर्त}:", "    $0"],
+    "description": "अगर (if) खंड"
+  },
+  "agar-anyatha (if/else)": {
+    "prefix": ["agar-anyatha", "ifelse"],
+    "body": ["अगर ${1:शर्त}:", "    $2", "अन्यथा:", "    $0"],
+    "description": "अगर/अन्यथा (if/else)"
+  },
+  "anyatha_agar (elif)": {
+    "prefix": ["anyatha_agar", "elif"],
+    "body": ["अन्यथा_अगर ${1:शर्त}:", "    $0"],
+    "description": "अन्यथा_अगर (elif)"
+  },
+  "anyatha (else)": {
+    "prefix": ["anyatha", "else"],
+    "body": ["अन्यथा:", "    $0"],
+    "description": "अन्यथा (else)"
+  },
+  "har (for)": {
+    "prefix": ["har", "for"],
+    "body": ["हर ${1:तत्व} में ${2:क्रम}:", "    $0"],
+    "description": "हर ... में (for ... in)"
+  },
+  "jab_tak (while)": {
+    "prefix": ["jab_tak", "while"],
+    "body": ["जब_तक ${1:शर्त}:", "    $0"],
+    "description": "जब_तक (while)"
+  },
+  "karya (def)": {
+    "prefix": ["karya", "def"],
+    "body": ["कार्य ${1:नाम}(${2:तर्क}):", "    $0"],
+    "description": "कार्य (function definition)"
+  },
+  "varg (class)": {
+    "prefix": ["varg", "class"],
+    "body": ["वर्ग ${1:नाम}:", "    कार्य __init__(स्व$2):", "        $0"],
+    "description": "वर्ग (class definition)"
+  },
+  "koshish (try/except)": {
+    "prefix": ["koshish", "try"],
+    "body": ["कोशिश:", "    $1", "पकड़ो ${2:त्रुटि} जैसा ${3:त}:", "    $0"],
+    "description": "कोशिश/पकड़ो (try/except)"
+  },
+  "koshish-poorn (try/except/finally)": {
+    "prefix": ["koshish-poorn", "tryf"],
+    "body": ["कोशिश:", "    $1", "पकड़ो ${2:त्रुटि} जैसा ${3:त}:", "    $4", "अंत_में:", "    $0"],
+    "description": "कोशिश/पकड़ो/अंत_में"
+  },
+  "saath (with)": {
+    "prefix": ["saath", "with"],
+    "body": ["साथ ${1:खोलो(\"${2:फ़ाइल}\")} जैसा ${3:फ़}:", "    $0"],
+    "description": "साथ (with)"
+  },
+  "milan (match)": {
+    "prefix": ["milan", "match"],
+    "body": ["मिलान ${1:मान}:", "    मामला ${2:प्रतिरूप}:", "        $0"],
+    "description": "मिलान/मामला (match/case)"
+  },
+  "chhapo (print)": {
+    "prefix": ["chhapo", "print"],
+    "body": ["छापो($0)"],
+    "description": "छापो (print)"
+  },
+  "poochho (input)": {
+    "prefix": ["poochho", "input"],
+    "body": ["पूछो(\"$1\")$0"],
+    "description": "पूछो (input)"
+  },
+  "vapas (return)": {
+    "prefix": ["vapas", "return"],
+    "body": ["वापस $0"],
+    "description": "वापस (return)"
+  },
+  "aayat (import)": {
+    "prefix": ["aayat", "import"],
+    "body": ["आयात $0"],
+    "description": "आयात (import)"
+  },
+  "se-aayat (from import)": {
+    "prefix": ["se-aayat", "from"],
+    "body": ["से ${1:मॉड्यूल} आयात $0"],
+    "description": "से ... आयात (from ... import)"
+  },
+  "uthao (raise)": {
+    "prefix": ["uthao", "raise"],
+    "body": ["उठाओ ${1:मान_त्रुटि}(\"$2\")$0"],
+    "description": "उठाओ (raise)"
+  },
+  "shreni (range loop)": {
+    "prefix": ["shreni", "range"],
+    "body": ["हर ${1:अंक} में श्रेणी(${2:१०}):", "    $0"],
+    "description": "श्रेणी पर हर-पाश (for-range loop)"
+  },
+  "mukhya (main guard)": {
+    "prefix": ["mukhya", "main"],
+    "body": ["अगर __name__ == \"__main__\":", "    $0"],
+    "description": "मुख्य कार्यक्रम रक्षक (main guard)"
+  }
+}

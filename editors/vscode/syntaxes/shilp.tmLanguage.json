@@ -1,0 +1,93 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Shilp",
+  "scopeName": "source.shilp",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#keywords" },
+    { "include": "#builtins" },
+    { "include": "#numbers" },
+    { "include": "#definitions" }
+  ],
+  "repository": {
+    "comments": {
+      "match": "#.*$",
+      "name": "comment.line.number-sign.shilp"
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "match": "(?<![\\w\\u0900-\\u097F])(असत्य|सत्य|रिक्त)(?![\\w\\u0900-\\u097F])",
+          "name": "constant.language.shilp"
+        },
+        {
+          "match": "(?<![\\w\\u0900-\\u097F])(अन्यथा_अगर|गैर_स्थानीय|अंत_में|जब_तक|अगर|अन्यथा|हर|में|और|या|नहीं|तोड़ो|जारी|कार्य|वापस|लैम्ब्डा|वर्ग|आयात|से|जैसा|छोड़ो|उपज|उठाओ|कोशिश|पकड़ो|साथ|दावा|हटाओ|वैश्विक|है|असिंक|प्रतीक्षा|मिलान|मामला)(?![\\w\\u0900-\\u097F])",
+          "name": "keyword.control.shilp"
+        }
+      ]
+    },
+    "builtins": {
+      "match": "(?<![\\w\\u0900-\\u097F])(छापो|पूछो|खोलो|सहायता|पूर्णांक|दशमलव|पाठ|बूल|सूची|टपल|शब्दकोश|समुच्चय|स्थिर_समुच्चय|बाइट्स|बाइट_सरणी|मिश्र|वस्तु|प्रकार|खंड|निरपेक्ष|पूर्णन|घात|भाग_शेष|योग|न्यूनतम|अधिकतम|द्विआधारी|अष्टाधारी|षोडशाधारी|लंबाई|श्रेणी|क्रमबद्ध|उल्टा|क्रमांकित|जोड़ी|मैप|छानो|पुनरावर्तक|अगला|सभी|कोई|अक्षर|कोडांक|प्रतिरूप|स्वरूप|उदाहरण_है|उपवर्ग_है|पहचान|हैश|गुण_लो|गुण_रखो|गुण_है|गुण_हटाओ|निर्देशिका|चर|वैश्विक_कोश|स्थानीय_कोश|आह्वान_योग्य|सुपर|स्थैतिक_विधि|वर्ग_विधि|गुणधर्म|मूल्यांकन|निष्पादन|संकलन|बाहर|त्रुटि|मान_त्रुटि|प्रकार_त्रुटि|नाम_त्रुटि|अनुक्रमणिका_त्रुटि|कुंजी_त्रुटि|गुण_त्रुटि|शून्य_भाग_त्रुटि|चालन_त्रुटि|तंत्र_त्रुटि|फ़ाइल_नहीं_मिली|पुनरावृत्ति_समाप्त|अक्रियान्वित_त्रुटि|दावा_त्रुटि)(?![\\w\\u0900-\\u097F])",
+      "name": "support.function.builtin.shilp"
+    },
+    "numbers": {
+      "match": "(?<![\\w\\u0900-\\u097F])([0-9०-९]+([.][0-9०-९]*)?([eE][+-]?[0-9०-९]+)?|[.][0-9०-९]+)(?![\\w\\u0900-\\u097F])",
+      "name": "constant.numeric.shilp"
+    },
+    "definitions": {
+      "patterns": [
+        {
+          "match": "(?<=कार्य\\s)[\\w\\u0900-\\u097F]+",
+          "name": "entity.name.function.shilp"
+        },
+        {
+          "match": "(?<=वर्ग\\s)[\\w\\u0900-\\u097F]+",
+          "name": "entity.name.type.class.shilp"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "begin": "[fFrRbBuU]{0,2}\"\"\"",
+          "end": "\"\"\"",
+          "name": "string.quoted.triple.shilp",
+          "patterns": [{ "include": "#fexpr" }, { "include": "#escape" }]
+        },
+        {
+          "begin": "[fFrRbBuU]{0,2}'''",
+          "end": "'''",
+          "name": "string.quoted.triple.shilp",
+          "patterns": [{ "include": "#fexpr" }, { "include": "#escape" }]
+        },
+        {
+          "begin": "[fFrRbBuU]{0,2}\"",
+          "end": "\"|$",
+          "name": "string.quoted.double.shilp",
+          "patterns": [{ "include": "#fexpr" }, { "include": "#escape" }]
+        },
+        {
+          "begin": "[fFrRbBuU]{0,2}'",
+          "end": "'|$",
+          "name": "string.quoted.single.shilp",
+          "patterns": [{ "include": "#fexpr" }, { "include": "#escape" }]
+        }
+      ]
+    },
+    "escape": {
+      "match": "\\\\.",
+      "name": "constant.character.escape.shilp"
+    },
+    "fexpr": {
+      "begin": "\\{(?!\\{)",
+      "end": "\\}",
+      "name": "meta.embedded.expression.shilp",
+      "patterns": [
+        { "include": "#keywords" },
+        { "include": "#builtins" },
+        { "include": "#numbers" }
+      ]
+    }
+  }
+}

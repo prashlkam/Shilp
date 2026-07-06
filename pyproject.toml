@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shilp"
+version = "0.1.0"
+description = "शिल्प — हिन्दी में लिखी जाने वाली, पायथन पर आधारित प्रोग्रामिंग भाषा (A Hindi programming language with Python semantics)"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Shilp contributors" }]
+keywords = ["hindi", "india", "programming-language", "education", "python", "devanagari"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Education",
+    "Natural Language :: Hindi",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Interpreters",
+]
+
+[project.scripts]
+shilp = "shilp.cli:main"
+
+[project.entry-points."pygments.lexers"]
+shilp = "shilp.lexer:ShilpLexer"
+
+[project.urls]
+Homepage = "https://github.com/shilp-lang/shilp"
+
+[tool.setuptools.packages.find]
+include = ["shilp*"]
+
+[tool.setuptools.package-data]
+shilp = ["shabdkosh/*.toml"]

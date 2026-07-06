@@ -1,0 +1,257 @@
+# संदेश सूची — regex patterns over CPython error messages → hindi templates.
+# Groups captured by the pattern are substituted into the hindi template with
+# {0}, {1}, ... Values and identifiers are shown verbatim. Untranslated
+# messages fall back to the original English text (never an error).
+# Order matters: first match wins, so more specific patterns come first.
+
+# --- NameError ---
+[[messages]]
+pattern = "^name '(.+?)' is not defined\\. Did you mean: '(.+?)'\\?$"
+hindi = "नाम '{0}' परिभाषित नहीं है। क्या आपका मतलब '{1}' था?"
+
+[[messages]]
+pattern = "^name '(.+?)' is not defined$"
+hindi = "नाम '{0}' परिभाषित नहीं है"
+
+[[messages]]
+pattern = "^cannot access local variable '(.+?)' where it is not associated with a value$"
+hindi = "स्थानीय चर '{0}' को मान देने से पहले प्रयोग किया गया"
+
+# --- ZeroDivisionError ---
+[[messages]]
+pattern = "^division by zero$"
+hindi = "शून्य से भाग संभव नहीं"
+
+[[messages]]
+pattern = "^integer division or modulo by zero$"
+hindi = "शून्य से पूर्णांक भाग या शेषफल संभव नहीं"
+
+[[messages]]
+pattern = "^float division by zero$"
+hindi = "शून्य से दशमलव भाग संभव नहीं"
+
+# --- TypeError ---
+[[messages]]
+pattern = "^unsupported operand type\\(s\\) for (.+?): '(.+?)' and '(.+?)'$"
+hindi = "'{1}' और '{2}' के बीच '{0}' संक्रिया समर्थित नहीं"
+
+[[messages]]
+pattern = "^can only concatenate str \\(not \"(.+?)\"\\) to str$"
+hindi = "पाठ (str) में केवल पाठ जोड़ा जा सकता है, '{0}' नहीं"
+
+[[messages]]
+pattern = "^'(.+?)' object is not callable$"
+hindi = "'{0}' वस्तु को कार्य की तरह बुलाया नहीं जा सकता"
+
+[[messages]]
+pattern = "^'(.+?)' object is not subscriptable.*$"
+hindi = "'{0}' वस्तु पर अनुक्रमणिका [] नहीं लगाई जा सकती"
+
+[[messages]]
+pattern = "^'(.+?)' object is not iterable$"
+hindi = "'{0}' वस्तु पर दोहराव (हर ... में) संभव नहीं"
+
+[[messages]]
+pattern = "^argument of type '(.+?)' is not iterable$"
+hindi = "'{0}' प्रकार के तर्क पर दोहराव संभव नहीं"
+
+[[messages]]
+pattern = "^cannot unpack non-iterable (.+?) object$"
+hindi = "'{0}' वस्तु के मान अलग-अलग खोले (unpack) नहीं जा सकते"
+
+[[messages]]
+pattern = "^object of type '(.+?)' has no len\\(\\)$"
+hindi = "'{0}' प्रकार की वस्तु की लंबाई () नहीं निकाली जा सकती"
+
+[[messages]]
+pattern = "^(.+?)\\(\\) takes (\\d+) positional arguments? but (\\d+) (?:was|were) given$"
+hindi = "{0}() केवल {1} स्थानिक तर्क लेता है, पर {2} दिए गए"
+
+[[messages]]
+pattern = "^(.+?)\\(\\) missing (\\d+) required positional arguments?: (.+)$"
+hindi = "{0}() के {1} आवश्यक तर्क नहीं दिए गए: {2}"
+
+[[messages]]
+pattern = "^(.+?)\\(\\) got an unexpected keyword argument '(.+?)'$"
+hindi = "{0}() को अप्रत्याशित कुंजी-तर्क '{1}' मिला"
+
+[[messages]]
+pattern = "^can't multiply sequence by non-int of type '(.+?)'$"
+hindi = "अनुक्रम को केवल पूर्णांक से गुणा किया जा सकता है, '{0}' से नहीं"
+
+[[messages]]
+pattern = "^unhashable type: '(.+?)'$"
+hindi = "'{0}' प्रकार हैश-योग्य नहीं है (शब्दकोश की कुंजी/समुच्चय का सदस्य नहीं बन सकता)"
+
+[[messages]]
+pattern = "^'(.+?)' object does not support item assignment$"
+hindi = "'{0}' वस्तु के तत्व बदले नहीं जा सकते"
+
+[[messages]]
+pattern = "^string indices must be integers.*$"
+hindi = "पाठ की अनुक्रमणिका पूर्णांक होनी चाहिए"
+
+[[messages]]
+pattern = "^list indices must be integers or slices, not (.+)$"
+hindi = "सूची की अनुक्रमणिका पूर्णांक या खंड होनी चाहिए, '{0}' नहीं"
+
+# --- ValueError ---
+[[messages]]
+pattern = "^invalid literal for int\\(\\) with base (\\d+): (.+)$"
+hindi = "पूर्णांक() के लिए अमान्य मान: {1} (आधार {0})"
+
+[[messages]]
+pattern = "^could not convert string to float: (.+)$"
+hindi = "पाठ को दशमलव में नहीं बदला जा सका: {0}"
+
+[[messages]]
+pattern = "^not enough values to unpack \\(expected (\\d+), got (\\d+)\\)$"
+hindi = "खोलने के लिए पर्याप्त मान नहीं ({0} अपेक्षित, {1} मिले)"
+
+[[messages]]
+pattern = "^too many values to unpack \\(expected (\\d+)\\)$"
+hindi = "खोलने के लिए बहुत अधिक मान ({0} अपेक्षित)"
+
+[[messages]]
+pattern = "^math domain error$"
+hindi = "गणितीय सीमा त्रुटि (math domain error)"
+
+[[messages]]
+pattern = "^(.+?) is not in list$"
+hindi = "{0} सूची में नहीं है"
+
+# --- IndexError ---
+[[messages]]
+pattern = "^list index out of range$"
+hindi = "सूची अनुक्रमणिका सीमा से बाहर है"
+
+[[messages]]
+pattern = "^string index out of range$"
+hindi = "पाठ अनुक्रमणिका सीमा से बाहर है"
+
+[[messages]]
+pattern = "^tuple index out of range$"
+hindi = "टपल अनुक्रमणिका सीमा से बाहर है"
+
+[[messages]]
+pattern = "^pop from empty list$"
+hindi = "खाली सूची से निकालना (pop) संभव नहीं"
+
+# --- AttributeError ---
+[[messages]]
+pattern = "^'(.+?)' object has no attribute '(.+?)'\\. Did you mean: '(.+?)'\\?$"
+hindi = "'{0}' वस्तु में '{1}' नाम का गुण नहीं है। क्या आपका मतलब '{2}' था?"
+
+[[messages]]
+pattern = "^'(.+?)' object has no attribute '(.+?)'$"
+hindi = "'{0}' वस्तु में '{1}' नाम का गुण नहीं है"
+
+[[messages]]
+pattern = "^module '(.+?)' has no attribute '(.+?)'.*$"
+hindi = "मॉड्यूल '{0}' में '{1}' नाम का सदस्य नहीं है"
+
+# --- ImportError / ModuleNotFoundError ---
+[[messages]]
+pattern = "^No module named '(.+?)'$"
+hindi = "'{0}' नाम का कोई मॉड्यूल नहीं मिला"
+
+[[messages]]
+pattern = "^cannot import name '(.+?)' from '(.+?)' \\(.*\\)$"
+hindi = "'{1}' मॉड्यूल से '{0}' आयात नहीं किया जा सका"
+
+# --- OSError family ---
+[[messages]]
+pattern = "^\\[Errno 2\\] No such file or directory: '(.+?)'$"
+hindi = "फ़ाइल या निर्देशिका नहीं मिली: '{0}'"
+
+[[messages]]
+pattern = "^\\[Errno 13\\] Permission denied: '(.+?)'$"
+hindi = "अनुमति नहीं है: '{0}'"
+
+[[messages]]
+pattern = "^\\[Errno 17\\] File exists: '(.+?)'$"
+hindi = "फ़ाइल पहले से मौजूद है: '{0}'"
+
+[[messages]]
+pattern = "^\\[Errno 21\\] Is a directory: '(.+?)'$"
+hindi = "'{0}' एक निर्देशिका है, फ़ाइल नहीं"
+
+# --- RecursionError ---
+[[messages]]
+pattern = "^maximum recursion depth exceeded.*$"
+hindi = "अधिकतम पुनरावर्तन गहराई पार हो गई"
+
+# --- EOFError ---
+[[messages]]
+pattern = "^EOF when reading a line$"
+hindi = "पंक्ति पढ़ते समय निवेश समाप्त हो गया"
+
+# --- SyntaxError family (raised at Shilp compile time) ---
+[[messages]]
+pattern = "^invalid syntax\\. Perhaps you forgot a comma\\?$"
+hindi = "अमान्य वाक्यविन्यास। शायद अल्पविराम (,) छूट गया?"
+
+[[messages]]
+pattern = "^invalid syntax\\. Maybe you meant '==' or ':=' instead of '='\\?$"
+hindi = "अमान्य वाक्यविन्यास। शायद '=' की जगह '==' या ':=' लिखना था?"
+
+[[messages]]
+pattern = "^invalid syntax$"
+hindi = "अमान्य वाक्यविन्यास"
+
+[[messages]]
+pattern = "^invalid decimal literal$"
+hindi = "अमान्य संख्या"
+
+[[messages]]
+pattern = "^expected ':'$"
+hindi = "':' अपेक्षित था"
+
+[[messages]]
+pattern = "^expected an indented block after (.+?) statement on line (\\d+)$"
+hindi = "पंक्ति {1} के {0} कथन के बाद हाशिये वाला (indent किया हुआ) खंड अपेक्षित था"
+
+[[messages]]
+pattern = "^unexpected indent$"
+hindi = "अप्रत्याशित हाशिया (indent)"
+
+[[messages]]
+pattern = "^unindent does not match any outer indentation level$"
+hindi = "हाशिया किसी बाहरी स्तर से मेल नहीं खाता"
+
+[[messages]]
+pattern = "^unterminated string literal.*$"
+hindi = "पाठ (स्ट्रिंग) बंद नहीं हुई — समापन उद्धरण चिह्न लगाएँ"
+
+[[messages]]
+pattern = "^unterminated triple-quoted string literal.*$"
+hindi = "त्रि-उद्धरण पाठ बंद नहीं हुआ"
+
+[[messages]]
+pattern = "^unexpected EOF while parsing.*$"
+hindi = "स्रोत अप्रत्याशित रूप से समाप्त हो गया"
+
+[[messages]]
+pattern = "^expected 'else' after 'if' expression$"
+hindi = "'अगर' अभिव्यक्ति के बाद 'अन्यथा' अपेक्षित था"
+
+[[messages]]
+pattern = "^cannot assign to (.+?)( here.*)?$"
+hindi = "{0} को मान नहीं दिया जा सकता"
+
+[[messages]]
+pattern = "^Missing parentheses in call to 'print'.*$"
+hindi = "'छापो'/'print' को बुलाने के लिए कोष्ठक () आवश्यक हैं"
+
+[[messages]]
+pattern = "^duplicate argument '(.+?)' in function definition$"
+hindi = "कार्य की परिभाषा में तर्क '{0}' दो बार आया है"
+
+[[messages]]
+pattern = "^positional argument follows keyword argument$"
+hindi = "कुंजी-तर्क के बाद स्थानिक तर्क नहीं आ सकता"
+
+# --- StopIteration ---
+[[messages]]
+pattern = "^generator already executing$"
+hindi = "जनक (generator) पहले से चल रहा है"

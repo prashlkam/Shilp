@@ -1,0 +1,43 @@
+{
+  "name": "shilp-lang",
+  "displayName": "Shilp (शिल्प)",
+  "description": "Syntax highlighting and phonetic snippets for the Shilp Hindi programming language",
+  "version": "0.1.0",
+  "publisher": "shilp-lang",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "shilp",
+        "aliases": [
+          "Shilp",
+          "शिल्प"
+        ],
+        "extensions": [
+          ".shilp"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "shilp",
+        "scopeName": "source.shilp",
+        "path": "./syntaxes/shilp.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "shilp",
+        "path": "./snippets/shilp.json"
+      }
+    ]
+  }
+}

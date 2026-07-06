@@ -1,0 +1,28 @@
+{
+  "comments": {
+    "lineComment": "#"
+  },
+  "brackets": [
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"]
+  ],
+  "autoClosingPairs": [
+    { "open": "{", "close": "}" },
+    { "open": "[", "close": "]" },
+    { "open": "(", "close": ")" },
+    { "open": "\"", "close": "\"", "notIn": ["string"] },
+    { "open": "'", "close": "'", "notIn": ["string", "comment"] }
+  ],
+  "surroundingPairs": [
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"],
+    ["\"", "\""],
+    ["'", "'"]
+  ],
+  "indentationRules": {
+    "increaseIndentPattern": "^\\s*(अगर|अन्यथा_अगर|अन्यथा|हर|जब_तक|कार्य|वर्ग|कोशिश|पकड़ो|अंत_में|साथ|मिलान|मामला).*:\\s*(#.*)?$",
+    "decreaseIndentPattern": "^\\s*(वापस|तोड़ो|जारी|छोड़ो|उठाओ)\\b.*$"
+  }
+}
