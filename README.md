@@ -97,4 +97,4 @@ Pygments: `pygmentize -l shilp` works once shilp and pygments are installed.
 
 ## License
 
-MIT
+GPL Ver 3.0
