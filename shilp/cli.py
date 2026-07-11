@@ -4,6 +4,7 @@
   shilp <फ़ाइल.shilp> [तर्क...]     → कार्यक्रम चलाएँ
   shilp chalao <फ़ाइल> [तर्क...]    → कार्यक्रम चलाएँ (run)
   shilp anuvad <फ़ाइल> [-o <आउट>]  → उत्पन्न पायथन कोड दिखाएँ/लिखें (translate)
+  shilp anuvad --ulta <file.py>    → पायथन कोड को शिल्प में बदलें (reverse translate)
   shilp jaanch <फ़ाइल>             → केवल वाक्यविन्यास जाँचें (check)
 """
 
@@ -12,7 +13,7 @@ import types
 from pathlib import Path
 
 from . import __version__, importer, nidhi, truti
-from .transpiler import shilp_se_python
+from .transpiler import python_se_shilp, shilp_se_python
 
 MADAD = f"""शिल्प — हिन्दी प्रोग्रामिंग भाषा (संस्करण {__version__})
 
@@ -21,6 +22,7 @@ MADAD = f"""शिल्प — हिन्दी प्रोग्राम�
   shilp <फ़ाइल.shilp> [तर्क...]     शिल्प कार्यक्रम चलाएँ
   shilp chalao <फ़ाइल> [तर्क...]    कार्यक्रम चलाएँ (run)
   shilp anuvad <फ़ाइल> [-o <आउट>]  उत्पन्न पायथन कोड दिखाएँ / फ़ाइल में लिखें
+  shilp anuvad --ulta <file.py>    पायथन कोड को शिल्प में बदलें (reverse translate)
   shilp jaanch <फ़ाइल>             वाक्यविन्यास जाँचें, चलाएँ नहीं (check)
   shilp repl                       REPL शुरू करें
   shilp --sanskaran, --version     संस्करण दिखाएँ
@@ -83,14 +85,25 @@ def chalao(path: str, args: list[str]) -> int:
     return 0
 
 
-def anuvad(path: str, out: str | None) -> int:
+def anuvad(path: str, out: str | None, ulta: bool = False) -> int:
     source = _padho(path)
-    _, py = _sankalan(source, path)
-    if out:
-        Path(out).write_text(py, encoding="utf-8")
-        print(f"पायथन कोड '{out}' में लिखा गया।")
+    if ulta:
+        # पायथन → शिल्प (reverse translation): keywords are rendered in Hindi.
+        try:
+            code = python_se_shilp(source, path)
+        except SyntaxError as e:
+            truti.print_hindi_exception(type(e), e, None)
+            raise SystemExit(1)
+        label = "शिल्प कोड"
     else:
-        sys.stdout.write(py)
+        # शिल्प → पायथन (forward translation, compiled for validation).
+        _, code = _sankalan(source, path)
+        label = "पायथन कोड"
+    if out:
+        Path(out).write_text(code, encoding="utf-8")
+        print(f"{label} '{out}' में लिखा गया।")
+    else:
+        sys.stdout.write(code)
     return 0
 
 
@@ -127,6 +140,10 @@ def main(argv: list[str] | None = None) -> None:
         raise SystemExit(chalao(args[1], args[2:]))
     if cmd in ("anuvad", "translate"):
         rest = args[1:]
+        ulta = False
+        if "--ulta" in rest:
+            ulta = True
+            rest = [a for a in rest if a != "--ulta"]
         out = None
         if "-o" in rest:
             i = rest.index("-o")
@@ -137,9 +154,10 @@ def main(argv: list[str] | None = None) -> None:
                 raise SystemExit(2)
             rest = rest[:i] + rest[i + 2 :]
         if not rest:
-            sys.stderr.write("शिल्प: अनुवाद के लिए फ़ाइल दें। (shilp anuvad <फ़ाइल.shilp>)\n")
+            uda = "<file.py>" if ulta else "<फ़ाइल.shilp>"
+            sys.stderr.write(f"शिल्प: अनुवाद के लिए फ़ाइल दें। (shilp anuvad {uda})\n")
             raise SystemExit(2)
-        raise SystemExit(anuvad(rest[0], out))
+        raise SystemExit(anuvad(rest[0], out, ulta))
     if cmd in ("jaanch", "check"):
         if len(args) < 2:
             sys.stderr.write("शिल्प: जाँच के लिए फ़ाइल दें। (shilp jaanch <फ़ाइल.shilp>)\n")

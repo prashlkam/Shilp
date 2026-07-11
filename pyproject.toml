@@ -8,11 +8,12 @@ version = "0.1.0"
 description = "शिल्प — हिन्दी में लिखी जाने वाली, पायथन पर आधारित प्रोग्रामिंग भाषा (A Hindi programming language with Python semantics)"
 readme = "README.md"
 requires-python = ">=3.12"
-license = { text = "MIT" }
+license = { text = "GPL-3.0-or-later" }
 authors = [{ name = "Shilp contributors" }]
 keywords = ["hindi", "india", "programming-language", "education", "python", "devanagari"]
 classifiers = [
     "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
     "Intended Audience :: Education",
     "Natural Language :: Hindi",
     "Programming Language :: Python :: 3.12",
@@ -28,7 +29,7 @@ shilp = "shilp.cli:main"
 shilp = "shilp.lexer:ShilpLexer"
 
 [project.urls]
-Homepage = "https://github.com/shilp-lang/shilp"
+Homepage = "https://github.com/prashlkam/Shilp"
 
 [tool.setuptools.packages.find]
 include = ["shilp*"]

@@ -67,6 +67,34 @@ class CliTests(unittest.TestCase):
         self.assertIn("def अभिवादन(नाम):", r.stdout)
         self.assertIn("return f\"नमस्ते, {नाम}!\"", r.stdout)
 
+    def test_anuvad_ulta(self):
+        with tempfile.TemporaryDirectory() as d:
+            py = Path(d) / "hisaab.py"
+            py.write_text(
+                "def add(a, b):\n"
+                "    if a is not None:\n"
+                "        return a + b\n"
+                "    return b\n",
+                encoding="utf-8",
+            )
+            r = shilp("anuvad", "--ulta", str(py))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn("कार्य add(a, b):", r.stdout)
+            self.assertIn("अगर a है नहीं रिक्त:", r.stdout)
+            self.assertIn("वापस a + b", r.stdout)
+
+            # -o writes Shilp that runs and matches the original Python
+            out = Path(d) / "hisaab.shilp"
+            r = shilp("anuvad", "--ulta", str(py), "-o", str(out))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn("शिल्प कोड", r.stdout)
+            (out.parent / "chalao.shilp").write_text(
+                'आयात hisaab\nछापो(hisaab.add(२, ३))\n', encoding="utf-8"
+            )
+            r = shilp("chalao", str(out.parent / "chalao.shilp"), cwd=d)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn("5", r.stdout)
+
     def test_jaanch_ok_and_fail(self):
         r = shilp("jaanch", str(UDAHARAN / "namaste.shilp"))
         self.assertEqual(r.returncode, 0, r.stderr)

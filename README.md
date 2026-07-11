@@ -47,6 +47,7 @@ Requires Python ≥ 3.12. A standalone Linux binary (no Python needed) is in `di
 | `shilp खेल.shilp [तर्क...]` | कार्यक्रम चलाएँ |
 | `shilp chalao खेल.shilp` | कार्यक्रम चलाएँ (run) |
 | `shilp anuvad खेल.shilp [-o out.py]` | उत्पन्न पायथन कोड देखें — "मुझे पायथन दिखाओ" |
+| `shilp anuvad --ulta खेल.py [-o out.shilp]` | पायथन कोड को शिल्प में बदलें — "मुझे शिल्प दिखाओ" |
 | `shilp jaanch खेल.shilp` | केवल वाक्यविन्यास जाँचें |
 | `shilp --madad` | सहायता |
 
