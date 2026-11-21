@@ -25,6 +25,12 @@ class KeywordTests(unittest.TestCase):
         self.assertIn("match x:", py)
         self.assertIn("case 1:", py)
 
+    def test_lazy_soft_keyword(self):
+        py = shilp_se_python("विलंबित आयात json\nविलंबित से os आयात path\n")
+        self.assertEqual(py, "lazy import json\nlazy from os import path\n")
+        # soft keyword: still usable as an identifier, like in python
+        self.assertEqual(shilp_se_python("विलंबित = 1\n"), "lazy = 1\n")
+
     def test_is_not_and_not_in(self):
         py = shilp_se_python("अगर x है नहीं रिक्त और y नहीं में z:\n    छोड़ो\n")
         self.assertEqual(py, "if x is not None and y not in z:\n    pass\n")

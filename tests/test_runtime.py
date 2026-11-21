@@ -2,6 +2,7 @@
 
 import contextlib
 import io
+import sys
 import unittest
 
 from shilp import nidhi
@@ -101,6 +102,26 @@ class HindiBuiltinTests(unittest.TestCase):
             "छापो(asyncio.run(काम()))\n"
         )
         self.assertEqual(out, "42\n")
+
+    @unittest.skipUnless(sys.version_info >= (3, 15), "पायथन ३.१५+ आवश्यक")
+    def test_lazy_import_and_frozendict(self):
+        out = chalao(
+            "विलंबित आयात json\n"
+            "द = स्थिर_शब्दकोश(क=1)\n"
+            "छापो(json.dumps(शब्दकोश(द)), प्रकार(द).__name__)\n"
+        )
+        self.assertEqual(out, '{"\\u0915": 1} frozendict\n')
+
+    @unittest.skipUnless(sys.version_info >= (3, 15), "पायथन ३.१५+ आवश्यक")
+    def test_lazy_import_error_in_hindi(self):
+        from shilp.truti import format_hindi_exception
+
+        py = shilp_se_python("कार्य f():\n    विलंबित आयात json\n")
+        with self.assertRaises(SyntaxError) as cm:
+            compile(py, "<x>", "exec")
+        e = cm.exception
+        rendered = "".join(format_hindi_exception(type(e), e, None))
+        self.assertIn("कार्य के भीतर अनुमत नहीं", rendered)
 
 
 if __name__ == "__main__":

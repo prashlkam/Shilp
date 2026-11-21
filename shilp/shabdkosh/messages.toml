@@ -255,3 +255,24 @@ hindi = "कुंजी-तर्क के बाद स्थानिक त
 [[messages]]
 pattern = "^generator already executing$"
 hindi = "जनक (generator) पहले से चल रहा है"
+
+# --- विलंबित आयात / lazy imports (पायथन ३.१५+, PEP 810) ---
+[[messages]]
+pattern = "^lazy (?:import|from \\.\\.\\. import) not allowed inside functions$"
+hindi = "'विलंबित आयात' कार्य के भीतर अनुमत नहीं — केवल मॉड्यूल स्तर पर"
+
+[[messages]]
+pattern = "^lazy (?:import|from \\.\\.\\. import) not allowed inside classes$"
+hindi = "'विलंबित आयात' वर्ग के भीतर अनुमत नहीं — केवल मॉड्यूल स्तर पर"
+
+[[messages]]
+pattern = "^lazy (?:import|from \\.\\.\\. import) not allowed inside try/except blocks$"
+hindi = "'विलंबित आयात' कोशिश/पकड़ो खंड के भीतर अनुमत नहीं"
+
+[[messages]]
+pattern = "^lazy from __future__ import is not allowed$"
+hindi = "'__future__' से विलंबित आयात अनुमत नहीं"
+
+[[messages]]
+pattern = "^(?:lazy from \\.\\.\\. import \\* is not allowed|cannot lazy import \\*)$"
+hindi = "'*' का विलंबित आयात अनुमत नहीं"

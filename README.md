@@ -37,7 +37,7 @@ $ shilp namaste.shilp
 pip install shilp          # from a local wheel: pip install dist/shilp-*.whl
 ```
 
-Requires Python ≥ 3.12. A standalone Linux binary (no Python needed) is in `dist/bin/`.
+Requires Python ≥ 3.12; tested up to Python 3.15 (`विलंबित आयात` lazy imports and `स्थिर_शब्दकोश` frozendict need 3.15). A standalone Linux binary (no Python needed) is in `dist/bin/`.
 
 ## प्रयोग / Usage
 
