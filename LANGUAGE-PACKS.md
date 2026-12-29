@@ -112,6 +112,7 @@ Exception names double as code: `சுழியால் வகுத்தல�
 **To correct a pack**, edit its `pack.toml`, then run `python3 -m unittest tests.test_packs`.
 **To add a language**, copy a pack folder, translate it, and add the language to `JNAT` in
 [shilp/bhasha.py](shilp/bhasha.py) and to the list in `tests/test_packs.py`.
+After either change, run `python3 tools/build_vscode.py --package` to update the VS Code extension.
 
 ### 4.2 Error patterns stay in the core
 
@@ -221,7 +222,7 @@ Run on Python 3.12 to 3.15.
 | **1. Neutral engine** (done) | `Pack` object, pack format, Hindi moved to data, separate builtins, message ids | All Hindi tests pass, and no Hindi text is left in Python code |
 | **2. Switching** (done; tested on Linux only) | Language rules, `shilp lang`, `shilp new`, `--lang`, REPL switching, installer | A test pack can be added, used and removed on all three systems |
 | **3. Wave 1** (drafts written; review pending) | `mr`, `ta`, `kn`, pack template, contributor guide, shared tests | All three are `reviewed`, and a mixed-language program runs |
-| **4. Editor and release** | Generated VS Code and Pygments support, PyPI releases, new binary | A new user can install Tamil and run a program using only the README |
+| **4. Editor and release** (VS Code and Linux binary done; Pygments and PyPI pending) | Generated VS Code and Pygments support, PyPI releases, new binary | A new user can install Tamil and run a program using only the README |
 | **5. Waves 2 to 4** (wave 2 and Urdu drafted) | The remaining 18 packs | Each pack reaches `reviewed` |
 
 Phases 0 to 3 are sequential. After that, packs are independent and can be written in parallel. Reviewers, not code, will set the pace, so start looking for them during phase 1.

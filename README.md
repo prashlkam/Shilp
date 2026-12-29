@@ -130,7 +130,8 @@ python3 -m unittest discover -s tests    # परीक्षण चलाएँ
 python3 -m shilp examples/namaste.shilp  # बिना install किए चलाएँ
 ```
 
-VS Code syntax highlighting + phonetic snippets (`agar` → `अगर`): [editors/vscode/](editors/vscode/).
+VS Code highlighting and phonetic completion (`agar` → `अगर`, `achchitu` → `அச்சிடு`) for all 11 languages:
+[editors/vscode/](editors/vscode/). Install it with `code --install-extension dist/shilp-lang-0.1.0.vsix`.
 Pygments: `pygmentize -l shilp` works once shilp and pygments are installed.
 
 The standalone binary is built with [tools/build_binary.py](tools/build_binary.py), which needs PyInstaller.

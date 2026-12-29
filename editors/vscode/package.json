@@ -1,7 +1,7 @@
 {
   "name": "shilp-lang",
   "displayName": "Shilp (शिल्प)",
-  "description": "Syntax highlighting and phonetic snippets for the Shilp Hindi programming language",
+  "description": "Highlighting and phonetic completion for Shilp, the programming language in Hindi and 10 other Indian languages",
   "version": "0.1.0",
   "publisher": "shilp-lang",
   "license": "MIT",
@@ -33,11 +33,59 @@
         "path": "./syntaxes/shilp.tmLanguage.json"
       }
     ],
-    "snippets": [
+    "commands": [
       {
-        "language": "shilp",
-        "path": "./snippets/shilp.json"
+        "command": "shilp.chooseLanguage",
+        "title": "Choose File Language",
+        "category": "Shilp"
       }
-    ]
-  }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "shilp.chooseLanguage",
+          "when": "editorLangId == shilp"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Shilp",
+      "properties": {
+        "shilp.defaultLanguage": {
+          "type": "string",
+          "enum": [
+            "hi",
+            "bn",
+            "gu",
+            "kn",
+            "ml",
+            "mr",
+            "or",
+            "pa",
+            "ta",
+            "te",
+            "ur"
+          ],
+          "enumDescriptions": [
+            "हिन्दी",
+            "বাংলা",
+            "ગુજરાતી",
+            "ಕನ್ನಡ",
+            "മലയാളം",
+            "मराठी",
+            "ଓଡ଼ିଆ",
+            "ਪੰਜਾਬੀ",
+            "தமிழ்",
+            "తెలుగు",
+            "اردو"
+          ],
+          "default": "hi",
+          "scope": "resource",
+          "description": "Language for completions in files with no '# shilp: …' line and no shilp.toml."
+        }
+      }
+    }
+  },
+  "main": "./extension.js",
+  "browser": "./extension.js"
 }
