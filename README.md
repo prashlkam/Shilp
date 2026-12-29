@@ -85,8 +85,8 @@ One program can import modules written in different languages.
 **These packs are drafts.** Their words have not been reviewed by fluent speakers yet and may change.
 Corrections are welcome: each language is one file, such as [packs/shilp-ta/shilp_ta/pack.toml](packs/shilp-ta/shilp_ta/pack.toml).
 
-The packs are not on PyPI yet. For now, `shilp lang add` works from a copy of this repository,
-or with a pack's folder or wheel: `shilp lang add ./packs/shilp-ta`.
+The packs are not on PyPI yet. For now, `shilp lang add ta` works in the standalone Linux binary and in a
+copy of this repository. Otherwise, give a pack's wheel: `shilp lang add dist/shilp_ta-0.1.0-py3-none-any.whl`.
 
 ## यह कैसे काम करता है / How it works
 
@@ -132,6 +132,8 @@ python3 -m shilp examples/namaste.shilp  # बिना install किए चल
 
 VS Code syntax highlighting + phonetic snippets (`agar` → `अगर`): [editors/vscode/](editors/vscode/).
 Pygments: `pygmentize -l shilp` works once shilp and pygments are installed.
+
+The standalone binary is built with [tools/build_binary.py](tools/build_binary.py), which needs PyInstaller.
 
 ## License
 
