@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shilp-or"
+version = "0.1.0"
+description = "Odia (ଓଡ଼ିଆ) language pack for the Shilp programming language"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "Shilp contributors" }]
+
+[project.entry-points."shilp.packs"]
+or = "shilp_or"
+
+[project.urls]
+Homepage = "https://github.com/prashlkam/Shilp"
+
+[tool.setuptools]
+packages = ["shilp_or"]
+
+[tool.setuptools.package-data]
+shilp_or = ["pack.toml"]

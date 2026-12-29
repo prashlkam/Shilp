@@ -51,6 +51,43 @@ Requires Python ≥ 3.12; tested up to Python 3.15 (`विलंबित आ�
 | `shilp jaanch खेल.shilp` | केवल वाक्यविन्यास जाँचें |
 | `shilp --madad` | सहायता |
 
+## अन्य भाषाएँ / Other languages
+
+Shilp also works in Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu and Urdu.
+
+```
+shilp lang add ta          # install a language (a code, "tamil" or "தமிழ்")
+shilp lang use ta          # make it the default
+shilp new vanakkam.shilp   # create a file marked as Tamil
+shilp vanakkam.shilp       # run it
+```
+
+```
+# shilp: ta
+செயல் வாழ்த்து(பெயர்):
+    திருப்பு f"வணக்கம், {பெயர்}!"
+
+அச்சிடு(வாழ்த்து("கயல்"))
+```
+
+| Command | What it does |
+|---|---|
+| `shilp lang` | Show installed languages (`shilp lang list --all` for every language) |
+| `shilp lang words ta` | List a language's keywords and builtins |
+| `shilp lang remove ta` | Remove a language |
+| `shilp --lang ta file.shilp` | Use a language for one run |
+| `shilp translate a.shilp --to kn` | Convert a program's keywords and builtins |
+| `:lang kn` in the REPL | Switch language and keep your variables |
+
+A first line such as `# shilp: ta` fixes a file's language, so it runs the same everywhere.
+One program can import modules written in different languages.
+
+**These packs are drafts.** Their words have not been reviewed by fluent speakers yet and may change.
+Corrections are welcome: each language is one file, such as [packs/shilp-ta/shilp_ta/pack.toml](packs/shilp-ta/shilp_ta/pack.toml).
+
+The packs are not on PyPI yet. For now, `shilp lang add` works from a copy of this repository,
+or with a pack's folder or wheel: `shilp lang add ./packs/shilp-ta`.
+
 ## यह कैसे काम करता है / How it works
 
 Shilp is a thin, token-level translation layer over CPython (see [PLAN.md](PLAN.md)):
@@ -71,8 +108,8 @@ executed, and outputs must match.
 - Python modules and pip packages import as-is: `आयात math`, `से random आयात randint`.
 - Multi-file programs work: `आयात मेरा_मॉड्यूल` finds `मेरा_मॉड्यूल.shilp`.
 - Methods/attributes (`.append`, `.split`) remain English in v1 — see [SPEC.md](SPEC.md).
-- Word tables are data ([shilp/shabdkosh/](shilp/shabdkosh/)) — future language packs
-  (मराठी, தமிழ், বাংলা…) need no engine changes.
+- Word tables are data ([hi.toml](shilp/shabdkosh/hi.toml)); adding a language needs no engine changes.
+  See [LANGUAGE-PACKS.md](LANGUAGE-PACKS.md).
 
 ## भाषा एक नज़र में / Language at a glance
 

@@ -56,6 +56,25 @@ class KeywordTests(unittest.TestCase):
         self.assertEqual(py, "वस्तु.गुण = 5\n")
 
 
+class VartaniTests(unittest.TestCase):
+    """Words that look identical but are stored as different code points."""
+
+    def test_precomposed_nukta_keywords(self):
+        # ड़ typed as the single character U+095C instead of ड + nukta
+        for hindi, angrezi in (("तो\u095cो", "break"), ("छो\u095cो", "pass"), ("पक\u095cो", "except")):
+            self.assertEqual(shilp_se_python(f"{hindi}\n").strip(), angrezi)
+
+    def test_joiners_inside_keywords_ignored(self):
+        shabd = "अन्\u200dयथा"
+        if not shabd.isidentifier():
+            self.skipTest("इस पायथन में नामों में ZWJ मान्य नहीं")
+        self.assertEqual(shilp_se_python(f"{shabd}\n").strip(), "else")
+
+    def test_ordinary_names_keep_their_spelling(self):
+        src = "ल\u095cका = 1\n"
+        self.assertEqual(shilp_se_python(src), src)
+
+
 class StringTests(unittest.TestCase):
     def test_keywords_inside_strings_untouched(self):
         src = 'x = "अगर और नहीं"\ny = \'\'\'कार्य\nवापस\'\'\'\n'
@@ -114,6 +133,17 @@ class ReverseTests(unittest.TestCase):
         shilp_src = python_se_shilp(py_src)
         back = shilp_se_python(shilp_src)
         self.assertEqual(ast.dump(ast.parse(back)), ast.dump(ast.parse(py_src)))
+
+    def test_name_that_is_a_shilp_keyword_is_reported(self):
+        # as Shilp, `हर = 1` would come back as the broken python `for = 1`
+        for naam in ("हर", "तो\u095cो", "मिलान"):
+            with self.subTest(naam), self.assertRaises(SyntaxError) as cm:
+                python_se_shilp(f"x = 0\n{naam} = 1\n", "<t>")
+            self.assertIn(naam, cm.exception.msg)
+            self.assertEqual((cm.exception.lineno, cm.exception.offset), (2, 1))
+
+    def test_keyword_text_in_strings_is_not_a_clash(self):
+        self.assertEqual(python_se_shilp('x = "हर"  # हर\n'), 'x = "हर"  # हर\n')
 
     def test_incomplete_source_marker(self):
         with self.assertRaises(AdhuraSrotTruti):

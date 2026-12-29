@@ -1,5 +1,6 @@
 """त्रुटि-अनुवाद परीक्षण — Hindi exception names, messages and tracebacks."""
 
+import unicodedata
 import unittest
 
 from shilp import truti
@@ -111,6 +112,43 @@ class SyntaxTests(unittest.TestCase):
             self.assertIn("'अगर'", rendered)
         else:
             self.fail("IndentationError अपेक्षित थी")
+
+
+def syntax_truti(src: str) -> SyntaxError:
+    try:
+        compile(shilp_se_python(src, "<t>"), "<t>", "exec")
+    except SyntaxError as e:
+        return truti.sudharit_syntax(e, src)
+    raise AssertionError("SyntaxError अपेक्षित थी")
+
+
+class CaretTests(unittest.TestCase):
+    """The ^ marker must point at the Hindi source, not the generated Python."""
+
+    def chihnit(self, src: str) -> str:
+        e = syntax_truti(src)
+        # tokenizer errors carry an empty range; the marker is then one wide
+        return e.text[e.offset - 1 : max(e.end_offset - 1, e.offset)]
+
+    def test_after_keywords(self):
+        self.assertEqual(self.chihnit("अगर सत्य और नहीं १ + :\n    छोड़ो\n"), ":")
+
+    def test_after_much_longer_keywords(self):
+        self.assertEqual(self.chihnit("जब_तक असत्य और असत्य )\n"), ")")
+
+    def test_range_ending_in_a_keyword(self):
+        self.assertEqual(self.chihnit("x = १ अगर सत्य\n"), "१ अगर सत्य")
+
+    def test_second_line_and_indentation(self):
+        self.assertEqual(self.chihnit("अगर सत्य:\n    x = नहीं १ + )\n"), ")")
+
+    def test_rendered_marker_lines_up(self):
+        e = syntax_truti("हिन्दी_गिनती = नहीं १ + )\n")
+        rekha, chihn = truti._syntax_lines(e)[1:]
+        pehle = rekha[: rekha.index(")")]
+        # matras such as ि take a cell; virama and anusvara do not
+        cells = sum(unicodedata.category(c) not in ("Mn", "Me", "Cf") for c in pehle)
+        self.assertEqual(chihn, " " * cells + "^\n")
 
 
 if __name__ == "__main__":

@@ -5,7 +5,8 @@ Registered via the ``pygments.lexers`` entry point in pyproject.toml, so
 Pygments itself is an optional dependency.
 """
 
-from .shabdkosh import BUILTINS, SAB_KEYWORDS
+from . import bhasha
+from .shabdkosh import HINDI, maanak
 
 try:
     from pygments.lexers.python import PythonLexer
@@ -17,14 +18,15 @@ try:
         filenames = ["*.shilp"]
         mimetypes = ["text/x-shilp"]
 
-        _KEYWORDS = frozenset(SAB_KEYWORDS)
-        _BUILTINS = frozenset(BUILTINS) | {"बाहर"}
-
         def get_tokens_unprocessed(self, text):
+            try:
+                pack = bhasha.for_source(text)
+            except bhasha.BhashaTruti:
+                pack = HINDI
             for index, token, value in super().get_tokens_unprocessed(text):
-                if token in Name and value in self._KEYWORDS:
+                if token in Name and maanak(value) in pack.keywords:
                     yield index, Keyword, value
-                elif token in Name and value in self._BUILTINS:
+                elif token in Name and maanak(value) in pack.builtins:
                     yield index, Name.Builtin, value
                 else:
                     yield index, token, value
@@ -33,4 +35,4 @@ except ImportError:  # pragma: no cover
 
     class ShilpLexer:  # type: ignore[no-redef]
         def __init__(self, *args, **kwargs):
-            raise ImportError("ShilpLexer के लिए pygments आवश्यक है (pip install pygments)")
+            raise ImportError("ShilpLexer needs pygments (pip install pygments)")

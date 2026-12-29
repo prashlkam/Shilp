@@ -2,7 +2,7 @@
 
 A MetaPathFinder that resolves `आयात मेरा_मॉड्यूल` to `मेरा_मॉड्यूल.shilp`
 (or a package directory with `__init__.shilp`) on sys.path, transpiles it and
-executes it. Regular Python imports are untouched — Shilp programs can import
+executes it. Each module may be in a different language. Regular Python imports are untouched — Shilp programs can import
 any Python module or pip package as-is.
 """
 
@@ -11,6 +11,7 @@ from importlib.abc import Loader, MetaPathFinder
 from importlib.machinery import ModuleSpec
 from pathlib import Path
 
+from . import bhasha, nidhi, truti
 from .transpiler import shilp_se_python
 
 
@@ -26,8 +27,10 @@ class ShilpLoader(Loader):
 
     def exec_module(self, module):
         source = self.get_source(module.__name__)
-        py = shilp_se_python(source, str(self.path))
-        code = compile(py, str(self.path), "exec")
+        pack = bhasha.for_source(source, self.path)
+        py = shilp_se_python(source, str(self.path), pack)
+        code = truti.compile_karo(py, source, str(self.path), pack)
+        module.__dict__["__builtins__"] = nidhi.builtins_for(pack)
         exec(code, module.__dict__)
 
 

@@ -54,7 +54,7 @@ f-string के `{...}` क्षेत्र कोड हैं, वहाँ 
 ## 4. अंतर्निहित नाम / Builtins
 
 हिन्दी नाम वास्तविक पायथन builtins के **उपनाम** (same objects) हैं; अंग्रेज़ी नाम
-भी उपलब्ध रहते हैं। पूरी तालिका: [shilp/shabdkosh/builtins.toml](shilp/shabdkosh/builtins.toml)। चुनी हुई प्रविष्टियाँ:
+भी उपलब्ध रहते हैं। पूरी तालिका: [shilp/shabdkosh/hi.toml](shilp/shabdkosh/hi.toml)। चुनी हुई प्रविष्टियाँ:
 
 | शिल्प | Python | शिल्प | Python | शिल्प | Python |
 |---|---|---|---|---|---|
@@ -86,7 +86,7 @@ f-string के `{...}` क्षेत्र कोड हैं, वहाँ 
   खोज-योग्यता के लिए सदा साथ रहता है।
 - अनूदित न हो सके संदेश मूल अंग्रेज़ी रूप में दिखते हैं (अनुवादक कभी विफल नहीं होता)।
 - चेतावनियाँ: `<फ़ाइल>:<पंक्ति>: <हिन्दी वर्ग>: <संदेश>`
-- `SHILP_ANKA=deva` सेट करने पर पंक्ति-संख्याएँ देवनागरी अंकों में दिखती हैं।
+- `SHILP_ANKA=deva` सेट करने पर पंक्ति-संख्याएँ देवनागरी अंकों में दिखती हैं (`native`: चुनी हुई भाषा के अंक)।
 
 ## 7. मॉड्यूल / Modules
 
@@ -97,5 +97,22 @@ finder से मिलती हैं (`नाम.shilp` या `नाम/__i
 ## 8. आरक्षण / Reservations
 
 - हिन्दी कीवर्ड (धारा 2) पहचानकर्ता नहीं हो सकते।
+- कीवर्ड की पहचान दिखने वाले रूप से होती है: `ड़` एक अक्षर हो या `ड` + नुक़्ता, `तोड़ो` वही कीवर्ड है।
+  Keywords match however their letters are encoded.
+- `anuvad --ulta` उस पायथन कोड को नहीं बदलता जिसमें कोई नाम शिल्प कीवर्ड हो (जैसे `हर = 1`); पहले नाम बदलें।
+  Reverse translation reports such names instead of producing a broken program.
 - अंग्रेज़ी कठोर कीवर्ड स्रोत में कहीं भी (NAME के रूप में) मान्य नहीं।
 - मृदु कीवर्ड (`मिलान`, `मामला`, `विलंबित`) पायथन की तरह प्रासंगिक हैं — पहचानकर्ता के रूप में प्रयोग वैध है।
+
+## 9. भाषाएँ / Languages
+
+यह विनिर्देश हिन्दी शब्दों में लिखा है; अन्य भाषाओं में केवल शब्द बदलते हैं, नियम नहीं।
+This document uses the Hindi words. Other languages change only the words, not the rules.
+
+- **स्रोत भाषा / source language**, first match wins: a `# shilp: ta` comment in the first two lines,
+  `language = "ta"` in the nearest `shilp.toml`, `--lang`, `SHILP_LANG`, the user's default, Hindi.
+- **प्रदर्शन भाषा / display language** (errors, help, prompts): `--lang`, `SHILP_LANG`, the user's default, Hindi.
+  Keywords quoted in an error are shown in the file's own language.
+- Each module sees only its own language's builtins, plus the English names.
+- Digits of any Indian script are accepted in numbers, whichever language the file uses.
+- For right-to-left source lines, a syntax error quotes the exact spot (`^^^ )`) instead of marking a column.

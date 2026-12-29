@@ -12,7 +12,9 @@ UDAHARAN = MOOL / "examples"
 
 
 def shilp(*args, cwd=None):
-    env = dict(os.environ, PYTHONPATH=str(MOOL))
+    # an empty SHILP_HOME keeps the developer's own language settings out
+    env = dict(os.environ, PYTHONPATH=str(MOOL), SHILP_HOME=str(MOOL / "tests" / "nahin"))
+    env.pop("SHILP_LANG", None)
     return subprocess.run(
         [sys.executable, "-m", "shilp", *args],
         capture_output=True,
@@ -106,6 +108,35 @@ class CliTests(unittest.TestCase):
             r = shilp("jaanch", str(kharab))
             self.assertEqual(r.returncode, 1)
             self.assertIn("वाक्यविन्यास त्रुटि", r.stderr)
+
+    def test_syntax_error_marker_in_real_files(self):
+        # CPython re-reads files that exist on disk, so in-memory tests alone
+        # would miss a wrong column here
+        apekshit = "    x = १ अगर सत्य\n" + " " * 8 + "^" * 9 + "\n"
+        with tempfile.TemporaryDirectory() as d:
+            kharab = Path(d) / "kharab.shilp"
+            kharab.write_text("x = १ अगर सत्य\n", encoding="utf-8")
+            mukhya = Path(d) / "mukhya.shilp"
+            mukhya.write_text("आयात kharab\n", encoding="utf-8")
+            for name, args in (
+                ("run", [str(kharab)]),
+                ("check", ["jaanch", str(kharab)]),
+                ("import", [str(mukhya)]),
+            ):
+                with self.subTest(name):
+                    r = shilp(*args)
+                    self.assertEqual(r.returncode, 1)
+                    self.assertIn(apekshit, r.stderr)
+
+    def test_anuvad_ulta_reports_name_clash(self):
+        with tempfile.TemporaryDirectory() as d:
+            py = Path(d) / "takrav.py"
+            out = Path(d) / "takrav.shilp"
+            py.write_text("हर = 1\n", encoding="utf-8")
+            r = shilp("anuvad", "--ulta", str(py), "-o", str(out))
+            self.assertEqual(r.returncode, 1)
+            self.assertIn("'हर'", r.stderr)
+            self.assertFalse(out.exists())
 
     def test_english_keyword_error_message(self):
         with tempfile.TemporaryDirectory() as d:
